@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Software Design &amp; Architecture Interview Questions" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Software Design &amp; Architecture Interview Questions — Design Principles</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Design Principles</span>
+          <span class="brand-tagline">SOLID · Modules · UML</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/api-interface-design/index.html" title="API &amp; Interface Design">T1</a></li><li><a class="nav-link" href="../../tracks/control-dependency-management/index.html" title="Control &amp; Dependency Management">T2</a></li><li><a class="nav-link" href="../../tracks/core-design-principles/index.html" title="Core Design Principles">T3</a></li><li><a class="nav-link" href="../../tracks/data-persistence-design/index.html" title="Data &amp; Persistence Design">T4</a></li><li><a class="nav-link" href="../../tracks/dotnet-specific/index.html" title="Dotnet Specific">T5</a></li><li><a class="nav-link active" href="../../tracks/overview/index.html" title="Overview">T6</a></li><li><a class="nav-link" href="../../tracks/object-relationships/index.html" title="Object Relationships">T7</a></li><li><a class="nav-link" href="../../tracks/package-module-design-principles-robert-c-martin/index.html" title="Package  Module Design Principles (Robert C. Martin)">T8</a></li><li><a class="nav-link" href="../../tracks/solid-principles/index.html" title="SOLID Principles">T9</a></li><li><a class="nav-link" href="../../tracks/uml-diagrams/index.html" title="UML Diagrams">T10</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/api-interface-design/index.html">API &amp; Interface Design</a></li><li><a class="mobile-nav-link" href="../../tracks/control-dependency-management/index.html">Control &amp; Dependency Management</a></li><li><a class="mobile-nav-link" href="../../tracks/core-design-principles/index.html">Core Design Principles</a></li><li><a class="mobile-nav-link" href="../../tracks/data-persistence-design/index.html">Data &amp; Persistence Design</a></li><li><a class="mobile-nav-link" href="../../tracks/dotnet-specific/index.html">Dotnet Specific</a></li><li><a class="mobile-nav-link active" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/object-relationships/index.html">Object Relationships</a></li><li><a class="mobile-nav-link" href="../../tracks/package-module-design-principles-robert-c-martin/index.html">Package  Module Design Principles (Robert C. Martin)</a></li><li><a class="mobile-nav-link" href="../../tracks/solid-principles/index.html">SOLID Principles</a></li><li><a class="mobile-nav-link" href="../../tracks/uml-diagrams/index.html">UML Diagrams</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/overview/index.html">Overview</a> / <span>Software Design &amp; Architecture Interview Questions</span></p>
+        <article class="prose"><h1 id="software-design-architecture-interview-questions">Software Design &amp; Architecture Interview Questions</h1>
+<p>A comprehensive list of interview questions based on the principles and patterns in this repository.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h3 id="core-design-principles">Core Design Principles</h3>
+<ol>
+<li><a href="#1-difference-between-cohesion-and-coupling">Difference between Cohesion and Coupling</a></li>
+<li><a href="#2-explain-composition-over-inheritance">Explain Composition over Inheritance</a></li>
+<li><a href="#3-what-is-the-law-of-demeter">What is the Law of Demeter?</a></li>
+<li><a href="#4-explain-dry-vs-yagni">Explain DRY vs YAGNI</a></li>
+</ol>
+<h3 id="solid-principles">SOLID Principles</h3>
+<ol>
+<li><a href="#5-how-does-ocp-help-in-maintenance">How does OCP help in maintenance?</a></li>
+<li><a href="#6-give-a-real-world-violation-of-lsp">Give a real-world violation of LSP</a></li>
+<li><a href="#7-difference-between-dip-and-dependency-injection">Difference between DIP and Dependency Injection</a></li>
+</ol>
+<h3 id="net-specific">.NET Specific</h3>
+<ol>
+<li><a href="#8-asyncawait-best-practices--pitfalls">Async/Await Best Practices &amp; Pitfalls</a></li>
+<li><a href="#9-transient-vs-scoped-vs-singleton-lifetimes">Transient vs Scoped vs Singleton Lifetimes</a></li>
+<li><a href="#10-what-is-the-captive-dependency-problem">What is the Captive Dependency problem?</a></li>
+<li><a href="#11-struct-vs-class-when-to-use-which">Struct vs Class: When to use which?</a></li>
+<li><a href="#12-middleware-vs-filters-in-aspnet-core">Middleware vs Filters in ASP.NET Core</a></li>
+</ol>
+<h3 id="data-persistence">Data &amp; Persistence</h3>
+<ol>
+<li><a href="#13-what-is-the-n1-problem-and-how-to-fix-it">What is the N+1 Problem and how to fix it?</a></li>
+<li><a href="#14-lazy-loading-vs-eager-loading">Lazy Loading vs Eager Loading</a></li>
+<li><a href="#15-why-shouldnt-you-return-iqueryable-from-a-repository">Why shouldn't you return IQueryable from a Repository?</a></li>
+<li><a href="#16-explain-cqrs">Explain CQRS</a></li>
+</ol>
+<h3 id="architecture-design">Architecture &amp; Design</h3>
+<ol>
+<li><a href="#17-common-closure-principle-ccp-vs-common-reuse-principle-crp">Common Closure Principle (CCP) vs Common Reuse Principle (CRP)</a></li>
+<li><a href="#18-service-locator-vs-dependency-injection">Service Locator vs Dependency Injection</a></li>
+<li><a href="#19-api-versioning-strategies">API Versioning Strategies</a></li>
+</ol>
+<hr />
+<h2 id="answers">Answers</h2>
+<h3 id="1-difference-between-cohesion-and-coupling">1. Difference between Cohesion and Coupling</h3>
+<p><strong>Cohesion</strong> refers to how arguably related the responsibilities of a single module/class are. We want <strong>High Cohesion</strong> (Doing one thing well).</p>
+<p><strong>Coupling</strong> refers to how dependent modules are on each other. We want <strong>Low Coupling</strong> (Independence).</p>
+<p><em>High Cohesion usually leads to Low Coupling.</em></p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="2-explain-composition-over-inheritance">2. Explain Composition over Inheritance</h3>
+<p>Inheritance (&quot;Is-A&quot;) creates valid tight coupling. Changes in the base class affect all children. It is rigid.</p>
+<p>Composition (&quot;Has-A&quot;) assembles behavior using smaller components. It is flexible and allows changing behavior at runtime.</p>
+<p><em>Example: Instead of <code>Robot</code> inheriting <code>Worker</code>, <code>Robot</code> should have a <code>WorkModule</code> component.</em></p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="3-what-is-the-law-of-demeter">3. What is the Law of Demeter?</h3>
+<p>Also known as the &quot;Principle of Least Knowledge&quot;. A unit should only talk to its immediate friends and not talk to strangers.</p>
+<p><em>Violation</em>: <code>order.Customer.Address.City</code> (Train Wreck).</p>
+<p><em>Fix</em>: <code>order.GetCustomerCity()</code> or <code>customer.GetCity()</code>.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="4-explain-dry-vs-yagni">4. Explain DRY vs YAGNI</h3>
+<ul>
+<li><strong>DRY (Don't Repeat Yourself)</strong>: Avoid duplication of knowledge/logic.</li>
+<li><strong>YAGNI (You Aren't Gonna Need It)</strong>: Don't implement features you &quot;might&quot; need in the future. Just implement what is needed now.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="5-how-does-ocp-help-in-maintenance">5. How does OCP help in maintenance?</h3>
+<p><strong>Open-Closed Principle</strong>: Open for extension, Closed for modification.</p>
+<p>It reduces the risk of breaking existing bugs. Instead of modifying a huge <code>switch</code> statement to add a new case (risk), you create a new class that implements an interface (safe).</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="6-give-a-real-world-violation-of-lsp">6. Give a real-world violation of LSP</h3>
+<p><strong>Liskov Substitution Principle</strong>: Subtypes must be substitutable for base types.</p>
+<p><em>Violation</em>: The <code>Square</code> inheriting from <code>Rectangle</code> problem. Setting <code>Width</code> on a Square unexpectedly changes <code>Height</code>, breaking the assumption of the Rectangle user.</p>
+<p><em>Violation 2</em>: Throwing <code>NotImplementedException</code> in an overridden method.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="7-difference-between-dip-and-dependency-injection">7. Difference between DIP and Dependency Injection</h3>
+<ul>
+<li><strong>DIP (Principle)</strong>: High-level modules should not depend on low-level modules; both should depend on abstractions.</li>
+<li><strong>DI (Pattern)</strong>: A technique to implement DIP by injecting dependencies (usually via Constructor) rather than creating them inside.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="8-async-await-best-practices-pitfalls">8. Async/Await Best Practices &amp; Pitfalls</h3>
+<ul>
+<li><strong>Pitfall</strong>: <code>Async Void</code> (Crashes process on error, effectively fire-and-forget). Only use for Event Handlers.</li>
+<li><strong>Pitfall</strong>: <code>.Result</code> or <code>.Wait()</code> (Causes Deadlocks).</li>
+<li><strong>Best Practice</strong>: Async &quot;Turtle&quot; (All the way down). Return <code>Task</code>.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="9-transient-vs-scoped-vs-singleton-lifetimes">9. Transient vs Scoped vs Singleton Lifetimes</h3>
+<ul>
+<li><strong>Transient</strong>: New instance every time. (Lightweight, stateless).</li>
+<li><strong>Scoped</strong>: New instance per HTTP Request. (DbContext, unit of work).</li>
+<li><strong>Singleton</strong>: Single instance for app life. (Cache, Config).</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="10-what-is-the-captive-dependency-problem">10. What is the Captive Dependency problem?</h3>
+<p>When a service with a longer lifetime (e.g., Singleton) holds a reference to a service with a shorter lifetime (e.g., Scoped).</p>
+<p>The Scoped service becomes &quot;trapped&quot; and lives as long as the Singleton, potentially causing memory leaks or using stale data (like a closed DbContext).</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="11-struct-vs-class-when-to-use-which">11. Struct vs Class: When to use which?</h3>
+<ul>
+<li><strong>Struct (Value Type)</strong>: Stack allocated. Copy by value. Use for small, immutable data like <code>Point</code>, <code>Coordinate</code>.</li>
+<li><strong>Class (Reference Type)</strong>: Heap allocated. Copy by reference. Use for almost everything else (Entities, Services).</li>
+</ul>
+<p><em>Warning</em>: Mutable structs are evil.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="12-middleware-vs-filters-in-asp-net-core">12. Middleware vs Filters in ASP.NET Core</h3>
+<ul>
+<li><strong>Middleware</strong>: Runs on the global pipeline. Good for cross-cutting concerns like Headers, Logging, Auth. No MVC context.</li>
+<li><strong>Filters</strong>: Runs within the MVC pipeline (Controller/Action). Good for ModelState validation, Caching specific views.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="13-what-is-the-n-1-problem-and-how-to-fix-it">13. What is the N+1 Problem and how to fix it?</h3>
+<p>Executing 1 query to get N items, and then N loop queries to get related data for each item.</p>
+<p><em>Fix</em>: Eager Loading (Using <code>.Include()</code> in EF Core) to fetch everything in 1 JOIN query.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="14-lazy-loading-vs-eager-loading">14. Lazy Loading vs Eager Loading</h3>
+<ul>
+<li><strong>Lazy</strong>: Load data on-demand when property is accessed. Convenient but risky (Performance).</li>
+<li><strong>Eager</strong>: Load data upfront. Efficient (fewer roundtrips) but can fetch too much data.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="15-why-shouldn-t-you-return-iqueryable-from-a-repository">15. Why shouldn't you return IQueryable from a Repository?</h3>
+<p>It leaks database concerns to the calling layer. The caller might add <code>.Where(x =&gt; x.CustomMethod())</code> which forces local evaluation or runtime errors if SQL cannot translate it. Repositories should return specific results (<code>List</code>, <code>IEnumerable</code>, <code>Specification</code>).</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="16-explain-cqrs">16. Explain CQRS</h3>
+<p><strong>Command Query Responsibility Segregation</strong>.</p>
+<p>separating the Read model (Queries, DTOs) from the Write model (Commands, Domain Entities). Allows optimizing them independently (e.g., fast reads via Dapper, complex writes via DDD/EF Core).</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="17-common-closure-principle-ccp-vs-common-reuse-principle-crp">17. Common Closure Principle (CCP) vs Common Reuse Principle (CRP)</h3>
+<ul>
+<li><strong>CCP</strong>: Group classes that change together. (Tendency to make packages larger).</li>
+<li><strong>CRP</strong>: Split classes so users don't depend on what they don't use. (Tendency to make packages smaller).</li>
+</ul>
+<p><em>They are in tension with each other.</em></p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="18-service-locator-vs-dependency-injection">18. Service Locator vs Dependency Injection</h3>
+<ul>
+<li><strong>Service Locator</strong>: Asking a global static object for dependencies. Hides dependencies, hard to test. (Anti-pattern).</li>
+<li><strong>DI</strong>: Declaring dependencies in constructor. Explicit, easy to test.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="19-api-versioning-strategies">19. API Versioning Strategies</h3>
+<ul>
+<li><strong>URI Path</strong>: <code>/v1/users</code> (Simplest, widely supported).</li>
+<li><strong>Header</strong>: <code>X-Version: 1</code> (Clean URL, harder to test in browser).</li>
+<li><strong>Query String</strong>: <code>?v=1</code>.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="20-how-does-the-stable-dependencies-principle-affect-ci-cd">20. How does the Stable Dependencies Principle affect CI/CD?</h3>
+<p>If high-level modules (Business Logic) depend on unstable low-level modules (UI/DB), any change to the unstable module forces a rebuild/retest of the stable module.</p>
+<p>In CI/CD, this means your build times increase because cache invalidation cascades upwards. By adhering to SDP (Stable packages depend only on more stable packages), you ensure that changes to volatile components (UI) don't trigger rebuilding the entire Core domain.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="21-design-a-resilient-system-using-circuit-breakers-and-retry-patterns">21. Design a resilient system using Circuit Breakers and Retry patterns</h3>
+<ul>
+<li><strong>Retry</strong>: Use for transient failures (Network blip). Key: Use <strong>Exponential Backoff</strong> to avoid hammering a struggling service.</li>
+<li><strong>Circuit Breaker</strong>: Use for persistent failures. If a service fails X times, &quot;Open&quot; the circuit and fail fast immediately without calling the service. After a timeout, &quot;Half-Open&quot; to test if it's back.</li>
+<li><strong>Trade-off</strong>: Retry increases latency. Circuit Breaker reduces latency during outages but requires fallback logic.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="22-value-objects-vs-entities-in-high-performance-scenarios">22. Value Objects vs Entities in High-Performance Scenarios</h3>
+<ul>
+<li><strong>Entities</strong> (Classes) allow identity tracking but cause Heap Allocations and GC pressure.</li>
+<li><strong>Value Objects</strong> (Structs/Records) are immutable and can be Stack Allocated (if Structs).</li>
+<li><em>Scenario</em>: Processing 1M GPS points/sec. Using <code>class Point</code> creates 1M objects for GC to collect. Using <code>struct Point</code> (Value Object) keeps data on stack/inline, zero GC pressure.</li>
+<li><em>Caveat</em>: Large structs (&gt;16 bytes) are expensive to copy. Use <code>ref</code> passing.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="23-handling-distributed-transactions-saga-pattern">23. Handling Distributed Transactions (Saga Pattern)</h3>
+<p>In Microservices, you cannot use ACID transactions across databases (Two-Phase Commit is slow/locking).</p>
+<p><strong>Saga Pattern</strong>: A sequence of local transactions.</p>
+<ul>
+<li><em>Service A</em> commits -&gt; publishes event -&gt; <em>Service B</em> listens and commits.</li>
+<li><strong>Compensation</strong>: If Service B fails, it publishes a failure event. Service A listens and executes a &quot;Compensation&quot; (Undo) transaction to revert its change.</li>
+<li><em>Trade-off</em>: Eventual Consistency vs Strong Consistency.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="24-critique-the-repository-pattern-with-ef-core">24. Critique the Repository Pattern with EF Core</h3>
+<p><strong>Argument For</strong>: Decoupling, Testability (Mocking).</p>
+<p><strong>Argument Against</strong>: EF Core <code>DbContext</code> <em>is</em> already a Repository (Unit of Work). Creating <code>GenericRepository&lt;T&gt;</code> on top of <code>DbSet&lt;T&gt;</code> is often an unnecessary abstraction layer that hides features (like <code>.Include</code>, <code>AsSplitQuery</code>) and leads to &quot;Leaky Abstractions&quot; (returning IQueryable).</p>
+<p><em>Senior View</em>: Use Repositories for specific Complex Aggregates (Root), but don't wrap every table in a Generic Repo.</p>
+<p><a href="#table-of-contents">Back to Top</a></p></article>
+        <div class="pager">
+          <a href="../dotnet-specific-struct-vs-class/index.html">← Struct vs Class</a>
+          <a href="../object-relationships-aggregation/index.html">Aggregation →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Design Principles is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"API Design","track":"API & Interface Design","text":"# API Design ## 1. Method Signatures Method signatures are the contract between your API and its consumers. A well-designed signature is self-documenting and easy to use. - **Expli","url":"../api-interface-design-api-design/index.html"},{"title":"API Versioning Strategies","track":"API & Interface Design","text":"# API Versioning Strategies When your API changes (breaking changes), you need versioning. ## 1. URI Path Versioning (Most Common) Include the version in the URL. - **Format**: `GE","url":"../api-interface-design-api-versioning-strategies/index.html"},{"title":"Fluent Interfaces","track":"API & Interface Design","text":"# Fluent Interfaces ## Concept A **Fluent Interface** is an API design that relies extensively on method chaining to make more readable code. The goal is to make the code read like","url":"../api-interface-design-fluent-interfaces/index.html"},{"title":"Interface Design Patterns","track":"API & Interface Design","text":"# Interface Design Patterns ## 1. Role Interfaces (ISP) Interfaces should represent a single \"role\" or capability, not a class identity. - **Good**: `ICustomerValidator`, `IEmailSe","url":"../api-interface-design-interface-design/index.html"},{"title":"Dependency Injection vs Service Locator","track":"Control & Dependency Management","text":"# Dependency Injection vs Service Locator Both are patterns to achieve **Inversion of Control**, but one is generally considered an **Anti-Pattern**. ## The Goal We want `OrderServ","url":"../control-dependency-management-di-vs-service-locator/index.html"},{"title":"Inversion of Control (IoC)","track":"Control & Dependency Management","text":"# Inversion of Control (IoC) ## Concept **Inversion of Control** is a design principle where the control of the program's execution flow is inverted. instead of the custom code cal","url":"../control-dependency-management-inversion-of-control-ioc/index.html"},{"title":"Composition Over Inheritance","track":"Core Design Principles","text":"# Composition Over Inheritance ## Concept **Composition Over Inheritance** suggests that it is better to build objects by composing them from other objects (has-a relationship) rat","url":"../core-design-principles-composition-over-inheritance/index.html"},{"title":"DRY (Don’t Repeat Yourself)","track":"Core Design Principles","text":"# DRY (Don’t Repeat Yourself) ## Concept **DRY** stands for **\"Don't Repeat Yourself\"**. It is a principle of software development aimed at reducing repetition of software patterns","url":"../core-design-principles-dry-don-t-repeat-yourself/index.html"},{"title":"Encapsulate What Varies","track":"Core Design Principles","text":"# Encapsulate What Varies ## Concept Identifies the aspects of your application that vary and separate them from what stays the same. > *\"If you have code that changes frequently, ","url":"../core-design-principles-encapsulate-what-varies/index.html"},{"title":"High Cohesion & Low Coupling","track":"Core Design Principles","text":"# High Cohesion & Low Coupling These are the twin pillars of good architectural design. You virtually always want **High Cohesion** and **Low Coupling**. ## 1. High Cohesion **Cohe","url":"../core-design-principles-high-cohesion-low-coupling/index.html"},{"title":"KISS (Keep It Simple, Stupid)","track":"Core Design Principles","text":"# KISS (Keep It Simple, Stupid) ## Concept **KISS** states that most systems work best if they are kept simple rather than made complicated; therefore, simplicity should be a key g","url":"../core-design-principles-kiss-keep-it-simple-stupid/index.html"},{"title":"Law of Demeter (Least Knowledge)","track":"Core Design Principles","text":"# Law of Demeter (Least Knowledge) ## Concept The **Law of Demeter (LoD)** implies that a module should not know about the inner details of the objects it manipulates. > *\"Don't ta","url":"../core-design-principles-law-of-demeter-least-knowledge/index.html"},{"title":"Principle of Least Astonishment (POLA)","track":"Core Design Principles","text":"# Principle of Least Astonishment (POLA) ## Concept The **Principle of Least Astonishment** (also known as the Principle of Least Surprise) states that a component of a system shou","url":"../core-design-principles-principle-of-least-astonishment-pola/index.html"},{"title":"Program to Interfaces, Not Implementations","track":"Core Design Principles","text":"# Program to Interfaces, Not Implementations ## Concept This principle states that clients should depend on abstract interfaces (like `interface` or `abstract class` in C#) rather ","url":"../core-design-principles-program-to-interfaces-not-implementations/index.html"},{"title":"Separation of Concerns (SoC)","track":"Core Design Principles","text":"# Separation of Concerns (SoC) ## Concept **Separation of Concerns** is a design principle for separating a computer program into distinct sections such that each section addresses","url":"../core-design-principles-separation-of-concerns-soc/index.html"},{"title":"YAGNI (You Aren’t Gonna Need It)","track":"Core Design Principles","text":"# YAGNI (You Aren’t Gonna Need It) ## Concept **YAGNI** stands for **\"You Aren't Gonna Need It\"**. It is a principle of Extreme Programming (XP) that states a programmer should not","url":"../core-design-principles-yagni-you-aren-t-gonna-need-it/index.html"},{"title":"CQRS (Command Query Responsibility Segregation)","track":"Data & Persistence Design","text":"# CQRS (Command Query Responsibility Segregation) ## Concept **CQRS** is an architectural pattern that separates the models for reading data (**Queries**) from the models for updat","url":"../data-persistence-design-cqrs/index.html"},{"title":"Data Modeling","track":"Data & Persistence Design","text":"# Data Modeling ## 1. Entities An **Entity** is an object defined primarily by its **identity**, not its attributes. Even if all its properties change, it remains the same object i","url":"../data-persistence-design-data-modeling/index.html"},{"title":"ORM Decisions (EF Core)","track":"Data & Persistence Design","text":"# ORM Decisions (EF Core) ## 1. Lazy vs Eager Loading ### Lazy Loading Data is loaded automatically *when you access the property*. - **Pros**: Convenient. You don't need to plan q","url":"../data-persistence-design-orm-decisions/index.html"},{"title":"Repository Pattern & Unit of Work","track":"Data & Persistence Design","text":"# Repository Pattern & Unit of Work ## The Repository Pattern Mediates between the domain and data mapping layers using a collection-like interface for accessing domain objects. - ","url":"../data-persistence-design-repository-pattern/index.html"},{"title":"Soft Deletes","track":"Data & Persistence Design","text":"# Soft Deletes ## Concept **Soft Delete** means marking a record as \"deleted\" (e.g., `IsDeleted = true` or `DeletedAt = DateTime.Now`) rather than physically removing it from the d","url":"../data-persistence-design-soft-deletes/index.html"},{"title":"Async/Await Best Practices","track":"Dotnet Specific","text":"# Async/Await Best Practices ## Concept The `async`/`await` pattern in C# leverages the Task Parallel Library (TPL) to write non-blocking code. This is crucial for scalability (web","url":"../dotnet-specific-async-await-design/index.html"},{"title":"Dependency Injection Containers (IoC Containers)","track":"Dotnet Specific","text":"# Dependency Injection Containers (IoC Containers) ## Concept A **DI Container** manages the creation and lifetime of dependencies. In .NET Core, this is built-in (`IServiceProvide","url":"../dotnet-specific-dependency-injection-containers/index.html"},{"title":"Interfaces vs Abstract Classes","track":"Dotnet Specific","text":"# Interfaces vs Abstract Classes ## Quick Comparison | Feature | Interface | Abstract Class | | :--- | :--- | :--- | | **Members** | Only signatures (mostly). No fields. | Can have","url":"../dotnet-specific-interfaces-vs-abstract-classes-in-c/index.html"},{"title":"Middleware vs Filters (ASP.NET Core)","track":"Dotnet Specific","text":"# Middleware vs Filters (ASP.NET Core) Both intercept requests, but they operate at different levels of the pipeline. ## Middleware - **Scope**: Global. Runs on **every** request (","url":"../dotnet-specific-middleware-vs-filters/index.html"},{"title":"Records vs Classes (C# 9+)","track":"Dotnet Specific","text":"# Records vs Classes (C# 9+) ## Concept A **Record** is a special kind of class (or struct) that provides built-in functionality for working with infinite data. It is \"Reference Ty","url":"../dotnet-specific-records-vs-classes/index.html"},{"title":"Struct vs Class","track":"Dotnet Specific","text":"# Struct vs Class ## Key Difference: Value Type vs Reference Type ### Class (Reference Type) - **Allocation**: Heap. - **Passing**: Passed by reference (pointer copy). - **Equality","url":"../dotnet-specific-struct-vs-class/index.html"},{"title":"Software Design & Architecture Interview Questions","track":"Overview","text":"# Software Design & Architecture Interview Questions A comprehensive list of interview questions based on the principles and patterns in this repository. ## Table of Contents ### C","url":"./index.html"},{"title":"Aggregation","track":"Object Relationships","text":"# Aggregation ## Concept **Aggregation** is a specific type of Association representing a \"Has-A\" relationship, but with **Weak Ownership**. - **Relationship**: \"Has-A\" (Whole-Part","url":"../object-relationships-aggregation/index.html"},{"title":"Association","track":"Object Relationships","text":"# Association ## Concept **Association** is the most general relationship. It simply means \"Knows-A\" or \"Works-With\". It defines a link between two classes where one instance inter","url":"../object-relationships-association/index.html"},{"title":"Cardinality (Multiplicity)","track":"Object Relationships","text":"# Cardinality (Multiplicity) Cardinality defines \"How many\" instances of one class are related to \"How many\" instances of another class. ## 1. One-to-One (1:1) One object is relate","url":"../object-relationships-cardinality-1-1-1-many-many-many/index.html"},{"title":"Composition","track":"Object Relationships","text":"# Composition ## Concept **Composition** is a strong form of Aggregation representing a \"Part-Of\" relationship with **Strong Ownership**. - **Relationship**: \"Part-Of\" (Whole-Part)","url":"../object-relationships-composition/index.html"},{"title":"Dependency","track":"Object Relationships","text":"# Dependency ## Concept **Dependency** is the weakest relationship. It means \"Uses-A\". Class A depends on Class B if changes to Class B *might* require changes to Class A. - **Rela","url":"../object-relationships-dependency/index.html"},{"title":"Acyclic Dependencies Principle (ADP)","track":"Package  Module Design Principles (Robert C. Martin)","text":"# Acyclic Dependencies Principle (ADP) ## Definition > *\"Allow no cycles in the component dependency graph.\"* ## The Problem (Cycle) Package A -> Package B -> Package C -> Package ","url":"../package-module-design-principles-robert-c-martin-acyclic-dependencies-principle-adp/index.html"},{"title":"Common Closure Principle (CCP)","track":"Package  Module Design Principles (Robert C. Martin)","text":"# Common Closure Principle (CCP) ## Definition > *\"The classes in a component should be closed together against the same kinds of changes. A change that affects a component affects","url":"../package-module-design-principles-robert-c-martin-common-closure-principle-ccp/index.html"},{"title":"Common Reuse Principle (CRP)","track":"Package  Module Design Principles (Robert C. Martin)","text":"# Common Reuse Principle (CRP) ## Definition > *\"Don't force users of a component to depend on things they don't need.\"* ## Concept This is essentially the **Interface Segregation ","url":"../package-module-design-principles-robert-c-martin-common-reuse-principle-crp/index.html"},{"title":"Reuse Release Equivalence Principle (REP)","track":"Package  Module Design Principles (Robert C. Martin)","text":"# Reuse Release Equivalence Principle (REP) ## Definition > *\"The granule of reuse is the granule of release.\"* ## Concept You cannot reuse a component (package) unless it is manag","url":"../package-module-design-principles-robert-c-martin-reuse-release-equivalence-principle-rep/index.html"},{"title":"Stable Abstractions Principle (SAP)","track":"Package  Module Design Principles (Robert C. Martin)","text":"# Stable Abstractions Principle (SAP) ## Definition > *\"A component should be as abstract as it is stable.\"* ## Concept This principle links Stability (SDP) with Abstractness (OCP)","url":"../package-module-design-principles-robert-c-martin-stable-abstractions-principle-sap/index.html"},{"title":"Stable Dependencies Principle (SDP)","track":"Package  Module Design Principles (Robert C. Martin)","text":"# Stable Dependencies Principle (SDP) ## Definition > *\"Depend in the direction of stability.\"* ## Concept A module should not depend on a module that is *less* stable than itself.","url":"../package-module-design-principles-robert-c-martin-stable-dependencies-principle-sdp/index.html"},{"title":"Software Design Principles & SOLID","track":"Overview","text":"# Software Design Principles & SOLID Welcome to the Software Design Principles repository. This guide covers SOLID, core design principles, module design, UML, and API/persistence ","url":"../readme/index.html"},{"title":"Dependency Inversion Principle (DIP)","track":"SOLID Principles","text":"# Dependency Inversion Principle (DIP) ## Definition 1. High-level modules should not depend on low-level modules. Both should depend on abstractions. 2. Abstractions should not de","url":"../solid-principles-dependency-inversion-principle-dip/index.html"},{"title":"Interface Segregation Principle (ISP)","track":"SOLID Principles","text":"# Interface Segregation Principle (ISP) ## Definition > *\"Clients should not be forced to depend on interfaces they do not use.\"* In simpler terms: **Many client-specific interface","url":"../solid-principles-interface-segregation-principle-isp/index.html"},{"title":"Liskov Substitution Principle (LSP)","track":"SOLID Principles","text":"# Liskov Substitution Principle (LSP) ## Definition > *\"Subtypes must be substitutable for their base types.\"* If `S` is a subtype of `T`, then objects of type `T` may be replaced ","url":"../solid-principles-liskov-substitution-principle-lsp/index.html"},{"title":"Open-Closed Principle (OCP)","track":"SOLID Principles","text":"# Open-Closed Principle (OCP) ## Definition > *\"Software entities (classes, modules, functions, etc.) should be open for extension, but closed for modification.\"* - **Open for Exte","url":"../solid-principles-open-closed-principle-ocp/index.html"},{"title":"Single Responsibility Principle (SRP)","track":"SOLID Principles","text":"# Single Responsibility Principle (SRP) ## Definition > *\"A class should have one, and only one, reason to change.\"* — *Robert C. Martin* This is often misunderstood as \"a class sh","url":"../solid-principles-single-responsibility-principle-srp/index.html"},{"title":"Activity Diagram","track":"UML Diagrams","text":"# Activity Diagram ## Type: Behavioral Shows the flow of control or data from activity to activity. Similar to a **Flowchart**. ## Usage - Modeling complex logic (if/else loops). -","url":"../uml-diagrams-activity-diagram/index.html"},{"title":"Class Diagram","track":"UML Diagrams","text":"# Class Diagram ## Type: Structural The most common UML diagram. It shows the static structure of the system: classes, their attributes, methods, and relationships. ## Relationship","url":"../uml-diagrams-class-diagram/index.html"},{"title":"Component Diagram","track":"UML Diagrams","text":"# Component Diagram ## Type: Structural Shows the organization and dependencies among a set of components. A **Component** is a modular part of a system that encapsulates its conte","url":"../uml-diagrams-component-diagram/index.html"},{"title":"Object Diagram","track":"UML Diagrams","text":"# Object Diagram ## Type: Structural An Object Diagram is essentially a **Class Diagram** but instantiated at a specific point in time. It shows \"Objects\" (instances) instead of \"C","url":"../uml-diagrams-object-diagram/index.html"},{"title":"Sequence Diagram","track":"UML Diagrams","text":"# Sequence Diagram ## Type: Behavioral Shows object interactions arranged in time sequence. It depicts the objects involved in the scenario and the sequence of messages exchanged b","url":"../uml-diagrams-sequence-diagram/index.html"},{"title":"State Diagram (State Machine)","track":"UML Diagrams","text":"# State Diagram (State Machine) ## Type: Behavioral Shows the states of a single object, the events or transitions that cause a change in state, and the actions that result from a ","url":"../uml-diagrams-state-diagram/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
